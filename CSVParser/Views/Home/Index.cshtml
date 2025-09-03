@@ -1,1 +1,71 @@
-﻿
+﻿@model IEnumerable<CSVParser.Models.Contact>
+@{
+    ViewData["Title"] = "Контакти";
+    var csrf = (string?)ViewData["CsrfToken"];
+}
+
+
+
+
+@if (TempData["Success"] is string ok)
+{
+    <div class="alert alert-success">@ok</div>
+}
+@if (TempData["Error"] is string err)
+{
+    <div class="alert alert-danger">@err</div>
+}
+
+
+<div  class="upload-div">
+    <h2>Upload CSV file</h2>
+    <form asp-action="Upload" method="post" enctype="multipart/form-data">
+        @Html.AntiForgeryToken()
+        <div class="input-group">
+            <input id="file"  type="file" class="form-control" aria-label="Upload" name="file"accept=".csv" required>
+            <button class="btn btn-outline-secondary" type="submit">Upload</button>
+        </div>
+    </form>
+</div>
+<br />
+
+<h2>Контакти</h2>
+<input type="text" id="filter" class="form-control mb-3" name="name" value="" placeholder="🔍 Filter contacts..." />
+
+<table id="contactsTable" class="table table-hover table-bordered">
+    <thead>
+        <tr>
+            <th data-col="Name">Name</th>
+            <th data-col="DateOfBirth">Date of birth</th>
+            <th data-col="Married">Married</th>
+            <th data-col="Phone">Phone</th>
+            <th data-col="Salary">Salary</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model)
+        {
+            <tr data-id="@c.Id">
+                <td class="cell Name">@c.Name</td>
+                <td class="cell DateOfBirth">@c.DateOfBirth?.ToString("yyyy-MM-dd")</td>
+                <td class="cell Married">@(c.Married ? "true" : "false")</td>
+                <td class="cell Phone">@c.Phone</td>
+                <td class="cell Salary">@c.Salary</td>
+                <td>
+                    <div class="d-flex justify-content-between">
+                        <button type="button" class="btn btn-outline-info btn-edit">Edit</button>
+                        <button type="button" class="btn btn-save btn-success" style="display:none">Save</button>
+                        <button type="button" class="btn btn-cancel btn-secondary" style="display:none">Cancel</button>
+
+                        <button type="button"
+                                class="btn btn-outline-danger btn-delete"
+                                data-id="@c.Id">
+                            Delete
+                        </button>
+                    </div>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
