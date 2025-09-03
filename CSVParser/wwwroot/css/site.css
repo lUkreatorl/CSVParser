@@ -1,0 +1,72 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+body {
+    font-family: system-ui, sans-serif;
+    margin: 1rem;
+}
+
+nav a {
+    margin-right: .75rem;
+}
+
+.container {
+    margin-top: 1rem;
+}
+
+.alert {
+    padding: .5rem .75rem;
+    margin-bottom: .75rem;
+    border-radius: 6px;
+}
+
+.alert-danger {
+    background: #ffe5e5;
+}
+
+.alert-success {
+    background: #e8ffe8;
+}
+
+.toolbar {
+    margin-bottom: .75rem;
+}
+
+#contactsTable {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+    #contactsTable th, #contactsTable td {
+        border: 1px solid #ccc;
+        padding: .4rem .5rem;
+    }
+
+    #contactsTable th {
+        cursor: pointer;
+        background: #f7f7f7;
+    }
+
+button {
+    margin-right: .25rem;
+}
